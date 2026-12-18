@@ -1,0 +1,23 @@
+.account-settings { width: min(100%, 1080px); margin: auto; padding: clamp(14px, 3vw, 36px); color: #30263b; overflow-wrap: anywhere; }
+.account-settings h1, .account-settings h2 { margin: 0; line-height: 1.14; letter-spacing: -.035em; }
+.account-settings h1 { font-size: clamp(31px, 4vw, 49px); }
+.account-settings h2 { font-size: 21px; }
+.account-settings p { margin: 7px 0; color: #63556e; line-height: 1.55; }
+.account-settings a { display: inline-flex; align-items: center; gap: 5px; color: #593887; font-weight: 750; }
+.account-settings-grid > :last-child { grid-column: 1 / -1; }
+.account-settings :is(a,button,input):focus-visible { outline: 2px solid #674399; outline-offset: 3px; }
+.account-settings-heading { padding: clamp(15px, 3vw, 26px); margin: 13px 0; border: 1px solid #e0d3ef; border-radius: 18px; background: #ede5f8; }
+.account-settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.account-settings-panel { padding: 16px; border: 1px solid #e9e0eb; border-radius: 15px; background: #fffdf8; }
+.account-settings-identity { display: flex; align-items: center; gap: 11px; margin: 12px 0; }
+.account-settings-avatar { display: grid; place-items: center; flex: none; width: 46px; height: 46px; overflow: hidden; border-radius: 10px; background: #ece1f7; font-weight: 800; }
+.account-settings-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-settings fieldset { display: grid; gap: 7px; min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
+.account-settings legend { margin-bottom: 6px; font-size: 13px; font-weight: 750; }
+.account-settings label { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+.account-settings input { accent-color: #654399; }
+.account-settings-about { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; margin-top: 12px; }
+.account-settings-about button { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 12px; border: 1px solid #d9c9eb; border-radius: 8px; background: #f3ebfa; color: #503478; font: 750 14px system-ui; cursor: pointer; }
+.account-settings .account-settings-notice { color: #355541; }
+.account-settings .account-settings-notice[role="alert"] { color: #8a2c3b; }
+@media (max-width: 620px) { .account-settings-grid { grid-template-columns: minmax(0, 1fr); } }
