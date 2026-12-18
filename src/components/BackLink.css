@@ -1,0 +1,25 @@
+a.app-back-link:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border: 1px solid #e6ddd3;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: #54436b;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.app-back-link:any-link:hover {
+  background: #f1ebf6;
+  color: #49365f;
+}
+
+a.app-back-link:any-link:focus-visible {
+  outline: 2px solid #755c92;
+  outline-offset: 3px;
+}

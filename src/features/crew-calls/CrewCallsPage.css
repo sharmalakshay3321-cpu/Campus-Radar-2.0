@@ -1,0 +1,491 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.crew-calls-page {
+  --crew-purple: #8f78b7;
+  --crew-purple-dark: #5e4b7d;
+  --crew-lavender: #eee7f7;
+  --crew-cream: #fbf7ef;
+  --crew-yellow: #f4c85b;
+  --crew-coral: #e98d79;
+  --crew-ink: #302b37;
+  --crew-muted: #817b87;
+  --crew-border: #e9e1ec;
+
+  min-width: 0;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  background: var(--crew-cream);
+  color: var(--crew-ink);
+  font-family: "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.crew-calls-page *,
+.crew-calls-page *::before,
+.crew-calls-page *::after {
+  box-sizing: border-box;
+}
+
+.crew-calls-page button,
+.crew-calls-page input,
+.crew-calls-page select {
+  font: inherit;
+}
+
+.crew-calls-page h1,
+.crew-calls-page h2,
+.crew-calls-page h3,
+.crew-call-card__title {
+  font-family: "Manrope", sans-serif;
+}
+
+.crew-calls-page__banner-wrap,
+.crew-calls-page__intro,
+.crew-calls-page__body {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 60px);
+}
+
+.crew-calls-page__banner-wrap {
+  margin-top: 24px;
+}
+
+.crew-calls-page__intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 36px;
+  padding-bottom: 10px;
+}
+
+.crew-calls-page__intro p {
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: var(--crew-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.crew-calls-page__create-button {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 19px;
+  border: 1px solid #d6af54;
+  border-radius: 12px;
+  background: var(--crew-yellow);
+  color: var(--crew-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 180ms ease;
+}
+
+.crew-calls-page__create-button:hover {
+  background: #f4cf76;
+}
+
+.crew-calls-page__body {
+  margin-top: 36px;
+}
+
+.crew-calls-page__section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.crew-calls-page__section-heading h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.crew-calls-page__section-heading p {
+  margin: 8px 0 0;
+  color: var(--crew-muted);
+  font-size: 14px;
+}
+
+.crew-calls-page__result-count {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border: 1px solid var(--crew-border);
+  border-radius: 24px;
+  background: #ffffff;
+  color: var(--crew-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.crew-calls-page__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.crew-calls-page__search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid var(--crew-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.crew-calls-page__search > span {
+  color: var(--crew-purple);
+  font-size: 22px;
+}
+
+.crew-calls-page__search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--crew-ink);
+  font-size: 14px;
+}
+
+.crew-calls-page__search input::placeholder {
+  color: #a19aa7;
+}
+
+.crew-calls-page__search button {
+  border: none;
+  background: transparent;
+  color: var(--crew-muted);
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.crew-calls-page__sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--crew-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.crew-calls-page__sort select {
+  min-height: 46px;
+  padding: 0 24px 0 12px;
+  border: 1px solid var(--crew-border);
+  border-radius: 11px;
+  background: #ffffff;
+  color: var(--crew-ink);
+  cursor: pointer;
+}
+
+.crew-calls-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.crew-calls-page__filter {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid #e4dce9;
+  border-radius: 24px;
+  background: #ffffff;
+  color: var(--crew-muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.crew-calls-page__filter:hover {
+  border-color: var(--crew-purple);
+  color: var(--crew-purple-dark);
+}
+
+.crew-calls-page__filter[aria-pressed="true"] {
+  border-color: var(--crew-purple-dark);
+  background: var(--crew-purple-dark);
+  color: #ffffff;
+}
+
+.crew-calls-page__list {
+  display: grid;
+  gap: 20px;
+}
+
+.crew-call-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 31%) minmax(0, 1fr);
+  min-height: 230px;
+  overflow: hidden;
+  border: 1px solid var(--crew-border);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(48, 43, 55, 0.035);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.crew-call-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(48, 43, 55, 0.07);
+}
+
+.crew-call-card__art {
+  overflow: hidden;
+  background: var(--crew-lavender);
+}
+
+.crew-call-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  object-fit: cover;
+}
+
+.crew-call-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 22px 24px;
+}
+
+.crew-call-card__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.crew-call-card__category {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--crew-lavender);
+  color: var(--crew-purple-dark);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.crew-call-card__title {
+  width: 100%;
+  margin: 0 0 8px;
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+.crew-call-card__title button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--crew-ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.crew-call-card__title button:hover {
+  color: var(--crew-purple-dark);
+}
+
+.crew-call-card__description {
+  display: -webkit-box;
+  margin: 0 0 14px;
+  overflow: hidden;
+  color: var(--crew-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.crew-call-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.crew-call-card__skill {
+  padding: 5px 9px;
+  border: 1px solid #e8e1ed;
+  border-radius: 7px;
+  background: #faf8fc;
+  color: #62556f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.crew-call-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #f0ebf2;
+}
+
+.crew-call-card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 13px;
+  color: var(--crew-muted);
+  font-size: 12px;
+}
+
+.crew-call-card__open-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--crew-ink);
+  border-radius: 9px;
+  background: var(--crew-ink);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.crew-call-card__open-button:hover {
+  background: #ffffff;
+  color: var(--crew-ink);
+}
+
+.crew-calls-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52px 22px;
+  border: 1px dashed #d9cce5;
+  border-radius: 20px;
+  background: #f4eef9;
+  text-align: center;
+}
+
+.crew-calls-page__empty h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.crew-calls-page__empty p {
+  max-width: 420px;
+  margin: 10px 0 20px;
+  color: var(--crew-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.crew-calls-page__reset-button {
+  padding: 10px 17px;
+  border: 1px solid var(--crew-ink);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--crew-ink);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.crew-calls-page button:focus-visible,
+.crew-calls-page a:focus-visible,
+.crew-calls-page input:focus-visible,
+.crew-calls-page select:focus-visible {
+  outline: 3px solid var(--crew-coral);
+  outline-offset: 2px;
+}
+
+@media (max-width: 850px) {
+  .crew-call-card {
+    grid-template-columns: minmax(180px, 30%) minmax(0, 1fr);
+  }
+
+  .crew-call-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .crew-calls-page__intro,
+  .crew-calls-page__toolbar,
+  .crew-calls-page__section-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .crew-calls-page__intro {
+    align-items: flex-start;
+  }
+
+  .crew-call-card {
+    grid-template-columns: 1fr;
+    border-radius: 17px;
+  }
+
+  .crew-call-card__art {
+    min-height: 160px;
+    padding: 20px;
+  }
+
+  .crew-call-card__open-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.crew-bookmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  color: #523519;
+  background: #fff8e5;
+  border: 1px solid #d8b86f;
+  border-radius: 0.55rem;
+  cursor: pointer;
+}
+
+.crew-call-card.crew-call-card--text {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.crew-call-card__openings {
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #fff2c9;
+  color: #634315;
+}
+
+.crew-calls-page__applications-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #5e4b7d;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
