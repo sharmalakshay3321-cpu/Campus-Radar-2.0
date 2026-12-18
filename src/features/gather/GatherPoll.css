@@ -1,0 +1,34 @@
+/* Shared by the compact feed ballot and the full poll detail. */
+.gather-page__poll-options .gather-page__poll-option[aria-pressed="true"],
+.gather-detail-poll .gather-detail-vote[aria-pressed="true"] {
+  background: #604184;
+  border-color: #604184;
+  color: #fff;
+  opacity: 1;
+}
+.gather-page__poll-option[aria-pressed="true"] .gather-page__poll-bar {
+  background: #765597;
+}
+.gather-detail-vote[aria-pressed="true"] .gather-detail-vote-track {
+  background: #80629c;
+}
+.gather-detail-vote[aria-pressed="true"] .gather-detail-vote-track i {
+  background: #e0d0f2;
+}
+.gather-page__poll-options .gather-page__poll-option:disabled {
+  opacity: 1;
+}
+
+.gather-poll-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.gather-poll-actions button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 9px;
+  background: #ab453f;
+  color: white;
+  font: 700 13px/1.4 "DM Sans", Arial, sans-serif;
+  cursor: pointer;
+}
+.gather-poll-actions button:disabled { opacity: .65; cursor: default; }

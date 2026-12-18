@@ -1,0 +1,24 @@
+.inbox { background: #faf6ef; }
+.inbox .space-header { align-items: center; padding: 28px 32px; border: 1px solid #e5d9ee; border-radius: 20px; background: #f6f0fb; box-shadow: none; }
+.inbox-heading-icon { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 18px; border-radius: 14px; background: #e8dcf5; color: #67438e; }
+.inbox .space-header h1 { color: #492b65; font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.5vw, 42px); }
+.inbox .space-count-pill { background: #e9ddf5; color: #533378; }
+.inbox .space-tab, .inbox .space-action-btn { min-height: 40px; font-family: inherit; }
+.inbox .space-tab-active { background: #63408d; color: #fff; border-color: #63408d; }
+.inbox .space-view-link { color: #63408d; text-underline-offset: 3px; }
+.inbox .space-empty { color: #63408d; }
+.inbox .space-empty p { color: #6a6069; line-height: 1.5; }
+.inbox-list { list-style: none; padding: 0; margin: 20px 0; border: 1px solid #e5ddd3; border-radius: 16px; overflow: hidden; background: #fffefa; }
+.inbox-list li { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 14px; padding: 18px 20px; }
+.inbox-list li + li { border-top: 1px solid #e5ddd3; }
+.inbox-list .inbox-unread { background: #f8f4fa; box-shadow: inset 3px 0 #8a66ac; }
+.inbox-icon { display: grid; width: 38px; height: 38px; place-items: center; background: #ede6f3; color: #67517a; border-radius: 11px; }
+.inbox-crew-calls { background: #f6ecd1; color: #71561e; }
+.inbox-gather { background: #f7e7df; color: #814d41; }
+.inbox-body { min-width: 0; }
+.inbox-body p { margin: 6px 0; font-size: 15px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }
+.inbox-unread .inbox-body p { font-weight: 650; }
+.inbox-body small, .inbox-body time { color: #6a6069; font-size: 12px; }
+.inbox-body > div { margin-top: 8px; }
+@media (max-width: 600px) { .inbox-list li { grid-template-columns: auto 1fr; padding: 14px; } .inbox-list button { grid-column: 2; justify-self: start; } }
+@media (max-width: 768px) { .inbox .space-header { align-items: flex-start; padding: 22px; } }

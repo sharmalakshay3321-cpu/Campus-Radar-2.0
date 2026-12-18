@@ -1,0 +1,172 @@
+/* Gather uses the shared app shell, back link and campus feature page proportions. */
+.gather-form-page {
+  --surface: #fffefa;
+  --line: #e8dfd8;
+  --muted: #6e6269;
+  --coral: #ab453f;
+  --wash: #fbede7;
+  min-height: 100vh;
+  padding: 32px clamp(16px, 3vw, 42px) 64px;
+  background: #fbf7ef;
+  color: #302b37;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+.gather-form-page * { box-sizing: border-box; }
+.gather-form-header, .gather-form-shell, .gather-detail-shell { width: min(100%, 900px); margin-inline: auto; }
+.gather-form-shell, .gather-detail-shell, .gather-page__post { min-width: 0; overflow-wrap: anywhere; }
+.gather-form-header { margin-bottom: 16px; }
+.gather-form-header .app-back-link { margin: 0; }
+.gather-form-page :is(h1, h2, h3) { font-family: "Manrope", "DM Sans", Arial, sans-serif; line-height: 1.25; }
+.gather-form-page h1 { margin: 8px 0 12px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.04em; }
+.gather-form-page h2 { margin: 0 0 10px; font-size: 20px; }
+.gather-form-page h3 { margin: 0 0 6px; font-size: 16px; }
+.gather-form-kicker { color: var(--coral); font-weight: 750; font-size: 12px; }
+.gather-form-shell h1 em { color: var(--coral); font-style: normal; }
+.gather-form-lead { margin: 0 0 20px; color: var(--muted); line-height: 1.6; }
+
+.gather-type-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.gather-type-picker button {
+  display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center;
+  gap: 2px 10px; padding: 14px; text-align: left; font: inherit; color: inherit;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer;
+}
+.gather-type-picker button.active { border-color: var(--coral); background: var(--wash); }
+.gather-type-picker .gather-type-icon, .gather-pitch-icon { grid-row: span 2; width: 44px; height: 44px; object-fit: contain; }
+.gather-pitch-icon { display: grid; place-items: center; color: #865e24; background: #fbefd1; border-radius: 12px; }
+.gather-type-picker b { font-size: 15px; }
+.gather-type-picker small { font-size: 12px; color: var(--muted); }
+
+.gather-form, .gather-detail-card, .gather-comments {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 8px 24px #46342809;
+}
+.gather-form, .gather-comments { padding: clamp(16px, 3vw, 32px); }
+.gather-form { display: grid; gap: 20px; }
+.gather-form label, .gather-comments label, .gather-management label { display: block; font-weight: 700; font-size: 14px; }
+.gather-form label > span, .gather-form label > small { margin-left: 4px; font-size: 12px; color: var(--muted); font-weight: 400; }
+.gather-form input:not([type=checkbox]), .gather-form textarea, .gather-form select,
+.gather-management select, .gather-comments textarea {
+  display: block; width: 100%; min-width: 0; margin-top: 6px; padding: 10px 12px; min-height: 42px;
+  border: 1px solid #cfc4bf; border-radius: 9px; background: #fff; color: inherit; font: 400 15px/1.5 "DM Sans", Arial, sans-serif;
+}
+.gather-form textarea, .gather-comments textarea { resize: vertical; }
+.gather-form-page :focus-visible, .gather-page :focus-visible { outline: 2px solid #8f4842; outline-offset: 2px; }
+.gather-form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gather-proposal-fields { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.gather-proposal-fields legend { width: 100%; border-top: 1px solid var(--line); padding: 20px 0 12px; font-size: 20px; font-weight: 700; }
+.gather-proposal-fields label:nth-of-type(-n+3) { grid-column: 1 / -1; }
+.gather-poll-config, .gather-detail-poll { padding: 20px; border: 1px solid #e5dcee; border-radius: 12px; background: #faf7fd; }
+.gather-poll-config { display: grid; gap: 12px; }
+.gather-poll-config h2, .gather-poll-config p { margin: 0; }
+.gather-poll-config p, .gather-comments-empty { color: var(--muted); font-size: 14px; }
+.gather-option-row { display: flex; align-items: center; gap: 8px; }
+.gather-option-row input { flex: 1; }
+.gather-form .gather-option-row input { margin: 0; }
+.gather-form .gather-check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.gather-check input { accent-color: var(--coral); }
+.gather-form-actions, .gather-detail-actions, .gather-comment-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.gather-form-actions, .gather-comment-actions { justify-content: flex-end; }
+.gather-form-actions { border-top: 1px solid var(--line); padding-top: 16px; }
+.gather-form-actions :is(button,a), .gather-detail-actions :is(button,a),
+.gather-comment-actions button, .gather-add-option, .gather-option-row button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  min-height: 40px; padding: 8px 14px; border: 1px solid #d8cec7; border-radius: 9px;
+  background: #fffefa; color: #413740; font: 700 13px/1.4 "DM Sans", Arial, sans-serif;
+  text-decoration: none; cursor: pointer;
+}
+.gather-add-option { justify-self: start; }
+.gather-form-actions button:last-child, .gather-comment-actions button:last-child {
+  background: #ab453f; border-color: #ab453f; color: white;
+}
+.gather-form-page button:disabled, .gather-page button:disabled { opacity: .65; cursor: default; }
+.gather-form-page :is(button,a):hover:not(:disabled) { text-decoration: underline; }
+.gather-form-error { margin: 0; padding: 12px 16px; border-radius: 9px; background: #fcece7; color: #8c3934; font-size: 14px; }
+
+.gather-detail-card { overflow: hidden; }
+.gather-story-header { padding: clamp(20px, 3vw, 36px); background: var(--wash); border-bottom: 1px solid var(--line); }
+.gather-story-header.pitch { background: #f9efd9; }
+.gather-story-header.poll { background: #f1eaf8; }
+.gather-detail-meta, .gather-comments-heading, .gather-poll-heading {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.gather-detail-meta, .gather-comments-heading > span, .gather-poll-heading > span, .gather-detail-poll small {
+  font-size: 12px; color: var(--muted);
+}
+.gather-detail-type { display: inline-flex; align-items: center; gap: 6px; font-weight: 750; text-transform: capitalize; color: #493c3a; }
+.gather-detail-content, .gather-proposal p, .gather-comment-body p { margin: 0; white-space: pre-wrap; line-height: 1.65; }
+.gather-detail-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.gather-detail-tags span { padding: 3px 8px; background: #fff9ef; border: 1px solid #e2d7cb; border-radius: 8px; color: #675954; font-size: 12px; }
+.gather-detail-author, .gather-comment { display: flex; align-items: center; gap: 10px; }
+.gather-detail-author { margin-top: 18px; }
+.gather-detail-author > div { display: grid; gap: 2px; }
+.gather-detail-author a, .gather-comment b a, .gather-page__author-name a { color: inherit; text-decoration-color: #b5a6a4; text-underline-offset: 3px; }
+.gather-detail-author b, .gather-comment b { font-size: 14px; }
+.gather-detail-author small, .gather-comment small { color: var(--muted); font-size: 12px; }
+.gather-detail-avatar { width: 38px; height: 38px; flex: none; display: grid; place-items: center; background: #f2ded6; border-radius: 10px; overflow: hidden; }
+.gather-detail-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.gather-detail-card > :is(.gather-proposal,.gather-progress,.gather-participation,.gather-detail-actions,.gather-management) {
+  margin: 0; padding: 20px clamp(16px, 3vw, 32px);
+}
+.gather-detail-card > .gather-detail-poll { margin: 16px clamp(16px, 3vw, 32px); }
+.gather-proposal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.gather-proposal section:nth-child(-n+2) { grid-column: 1 / -1; }
+.gather-proposal p, .gather-participation p { color: #594f55; font-size: 15px; }
+
+.gather-progress, .gather-participation, .gather-management { border-top: 1px solid var(--line); }
+.gather-progress ol { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); list-style: none; gap: 8px; padding: 0; margin: 16px 0; }
+.gather-progress ol > li { border-top: 3px solid #ded5c7; padding-top: 8px; font-weight: 700; font-size: 14px; }
+.gather-progress li[data-position=earlier] { border-color: #bca16f; }
+.gather-progress li[data-position=later] { color: #756a62; }
+.gather-progress li[aria-current=step] { border-color: #916a26; color: #75531d; }
+.gather-progress small { display: block; font-weight: 500; font-size: 12px; margin-bottom: 2px; }
+
+.gather-participation p { margin: 4px 0 12px; }
+.gather-management { background: #faf6f1; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.gather-management h2 { flex-basis: 100%; font-size: 16px; margin: 0; }
+.gather-management label { display: flex; align-items: center; gap: 8px; }
+.gather-management select { width: auto; margin: 0; }
+.gather-management .gather-delete { color: #963a36; }
+.gather-detail-actions [aria-pressed=true] { color: #8e3a34; background: var(--wash); border-color: #bc8378; }
+
+.gather-poll-heading { margin-bottom: 12px; }
+.gather-poll-heading h2 { margin: 0; }
+.gather-detail-vote {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 6px 12px;
+  width: 100%; margin-bottom: 8px; padding: 10px 12px; background: #fff;
+  border: 1px solid #ddd2e8; border-radius: 8px; color: #5e5168; text-align: left; font: inherit; font-size: 14px;
+}
+.gather-detail-vote strong { grid-row: 1; grid-column: 2; font-size: 12px; }
+.gather-detail-vote-track { grid-column: 1 / -1; height: 5px; background: #f0eaf5; border-radius: 4px; }
+.gather-detail-vote-track i { display: block; height: 100%; border-radius: inherit; background: #ae96c9; }
+.gather-detail-poll small { display: block; margin-top: 8px; }
+.gather-detail-poll .gather-detail-vote:disabled { opacity: 1; }
+.gather-comments { margin-top: 20px; }
+.gather-comments-heading { margin-bottom: 12px; }
+.gather-comments-heading h2 { margin: 0; }
+.gather-comment-actions { margin-top: 8px; }
+.gather-comments-empty { margin: 16px 0 0; }
+.gather-comment { align-items: flex-start; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--line); }
+.gather-comment-body { min-width: 0; }
+.gather-comment-body > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.gather-comment-body p { margin: 4px 0; font-size: 14px; }
+.gather-comment-body button { padding: 4px 0; background: none; color: var(--coral); border: 0; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; }
+.gather-reply { margin-left: 28px; }
+.gather-detail-notice { position: fixed; z-index: 20; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 10px; color: white; background: #382e37; font-size: 14px; }
+.gather-detail-notice button { background: transparent; border: 0; color: white; cursor: pointer; font-size: 20px; }
+
+@media (max-width: 650px) {
+  .gather-form-page { padding: 16px 12px 40px; }
+  .gather-form-two, .gather-proposal-fields, .gather-proposal { grid-template-columns: 1fr; }
+  .gather-type-picker { gap: 6px; }
+  .gather-type-picker button { grid-template-columns: 1fr; justify-items: start; padding: 10px; }
+  .gather-type-picker .gather-type-icon, .gather-pitch-icon { width: 38px; height: 38px; grid-row: auto; margin-bottom: 4px; }
+  .gather-type-picker b { font-size: 13px; }
+  .gather-type-picker small { font-size: 11px; }
+  .gather-progress ol { grid-template-columns: 1fr 1fr; gap: 12px; }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .gather-page *, .gather-form-page * { animation-duration: 0s; transition-duration: 0s; }
+}
